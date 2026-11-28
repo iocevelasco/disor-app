@@ -11,7 +11,7 @@ export function Logo({ className = "" }: { className?: string }) {
       aria-label="Disor"
     >
       <span aria-hidden="true" className="relative inline-block size-6 rounded-full border-[5px] border-current">
-        <span className="absolute left-1/2 top-1/2 size-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-disor-coral" />
+        <span className="absolute left-1/2 top-1/2 size-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-orange" />
       </span>
       <span aria-hidden="true">disor</span>
     </span>

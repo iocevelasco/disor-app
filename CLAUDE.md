@@ -18,7 +18,7 @@
 
 ## Marca
 Antes de diseñar o escribir copy para la web, leé `docs/brand.md` (colores, tipografía, logo, tono y
-titulares del manual de identidad de Disor). No inventes colores ni tipografías fuera de ese sistema.
+titulares del manual de identidad de Disor). No inventes colores ni tipografías fuera de ese sistema. La web usa la paleta Orange / Jet / Moonstone (sección "Paleta web" de `docs/brand.md`).
 
 ## Desarrollo
 - Stack: Next.js 16 (App Router) + React 19 + Tailwind CSS 4 + TypeScript 5.

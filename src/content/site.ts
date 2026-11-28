@@ -8,88 +8,115 @@ export const site = {
   name: "Disor",
   url: "https://www.disor.com", // dominio que aparece en el manual; confirmar
   description:
-    "Disor provee diseño 3D multimedia a clientes diversos destacando la calidad estética. Con una impronta líquida genera una sensación de ‘wow’ y un gran interés en quien lo consume.",
+    "Disor es un estudio de diseño 3D multimedia, animación y desarrollo de software. Con una impronta líquida genera una sensación de ‘wow’ y un gran interés en quien lo consume.",
   // PLACEHOLDER: email de contacto real
   contactEmail: "hola@disor.com",
 };
 
 export const nav = [
-  { label: "Manifiesto", href: "#manifiesto" },
-  { label: "Valores", href: "#valores" },
-  { label: "Trabajo", href: "#trabajo" },
+  { label: "Servicios", href: "#servicios" },
+  { label: "Estudio", href: "#estudio" },
+  { label: "Filosofía", href: "#filosofia" },
   { label: "Contacto", href: "#contacto" },
 ];
 
 export const hero = {
-  eyebrow: "Estudio de diseño 3D multimedia",
-  // Titular 08 del manual. `highlight` va en coral (regla de "Resaltado").
-  lead: "No Renderizamos Frames,",
-  highlight: "Esculpimos Momentos.",
-  particleWord: "movimiento",
+  eyebrow: "Estudio 3D, motion y software",
+  title: ["Damos Vida", "Al Movimiento."],
+  text: "Diseño 3D multimedia, animación y desarrollo de software con una impronta líquida.",
+  primary: "Empezar un proyecto",
+  secondary: "Ver servicios",
+  feature: {
+    label: "Nuevo",
+    title: "Desarrollo de software",
+    text: "Llevamos el movimiento a productos digitales: webs, apps y experiencias interactivas.",
+  },
+  facts: [
+    { value: "3D", text: "Formas con profundidad, luz y textura." },
+    { value: "360°", text: "De la idea al render y al código." },
+  ],
+  giant: "disor",
 };
 
-/** Manifiesto (pág. 05). `strong: true` = blanco; el resto en gris. */
-export const manifesto: { text: string; strong?: boolean }[] = [
-  { text: "Disor provee " },
-  { text: "diseño 3D multimedia", strong: true },
-  { text: " a " },
-  { text: "clientes diversos", strong: true },
-  { text: " destacando la " },
-  { text: "calidad estética.", strong: true },
-  { text: " Con una " },
-  { text: "impronta líquida genera", strong: true },
-  { text: " una sensación de " },
-  { text: "‘wow’", strong: true },
-  { text: " y un gran " },
-  { text: "interés", strong: true },
-  { text: " en quien lo consume." },
-];
-
-/** Overview (pág. 04). */
-export const essence = {
-  title: "Fluidez, Profundidad Y Transformación.",
-  paragraphs: [
-    "Nuestra esencia líquida refleja la capacidad de adaptarnos y evolucionar según las necesidades y deseos de cada cliente, creando experiencias visuales que no solo capturan la atención, sino que transforman la percepción.",
-    "Cada creación es un proceso de transformación que añade profundidad, complejidad y calidez, envolviendo al espectador en una experiencia que va más allá de lo visual.",
+export const services = {
+  title: "Del Frame Al Código, Todo Fluye.",
+  text: "Animación, visuales y software conectados en un mismo lenguaje: el movimiento.",
+  // PLACEHOLDER: confirmar servicios y descripciones.
+  items: [
+    {
+      name: "Animación 3D",
+      text: [
+        "Modelado, texturizado, iluminación y render para piezas que capturan la atención desde el primer frame.",
+        "Producto, personajes y escenas con la impronta líquida de la marca.",
+      ],
+    },
+    {
+      name: "Motion Design",
+      text: [
+        "Sistemas de movimiento para marcas: logos animados, transiciones y piezas para redes.",
+        "Ritmo, fluidez y coherencia en cada punto de contacto.",
+      ],
+    },
+    {
+      name: "Visuales Multimedia",
+      text: [
+        "Contenido para campañas, eventos, pantallas y lanzamientos.",
+        "Experiencias que van más allá de lo visual y tocan la emoción.",
+      ],
+    },
+    {
+      name: "Desarrollo De Software",
+      isNew: true,
+      text: [
+        "Diseñamos y desarrollamos webs, aplicaciones y plataformas a medida.",
+        "Integramos 3D y animación en interfaces rápidas, accesibles y fáciles de mantener.",
+        "Del prototipo al producto en producción.",
+      ],
+    },
   ],
 };
 
-/** Valores de marca (pág. 06). Las descripciones son PLACEHOLDER (el manual sólo da los nombres). */
-export const values = [
-  { name: "Líquida", text: "Nos adaptamos a cada idea y la hacemos fluir." },
-  { name: "Fresca", text: "Miradas nuevas para cada proyecto." },
-  { name: "Profesional", text: "Procesos claros y entregas cuidadas." },
-  { name: "Eficaz", text: "Cada frame tiene un propósito." },
-  { name: "Proactiva", text: "Proponemos antes de que lo pidas." },
-  { name: "Animada", text: "El movimiento es nuestra forma de hablar." },
-];
-
-/** Cómo / Para qué (afiche de marca, pág. 15). */
-export const how = {
-  como: ["Líquida", "Movimiento", "Estética"],
-  paraQue: ["Conmover", "Interés", "Satisfacción"],
+export const studio = {
+  label: "disor estudio",
+  statement: [
+    { text: "Damos Forma A Las Ideas " },
+    { text: "Con Fluidez Y Profundidad,", accent: true },
+    { text: " Y Las Convertimos En Experiencias Que Se Recuerdan." },
+  ],
+  text: "Disor provee diseño 3D multimedia y software a clientes diversos destacando la calidad estética.",
+  side: "Valores",
+  // Valores del manual (pág. 06). Las descripciones son PLACEHOLDER.
+  cards: [
+    { title: "Líquida", text: "Nos adaptamos a cada idea y la hacemos fluir.", tone: "orange" },
+    { title: "Profesional", text: "Procesos claros y entregas cuidadas.", tone: "light" },
+    { title: "Eficaz", text: "Cada frame y cada línea de código tienen un propósito.", tone: "moonstone" },
+    { title: "Fresca", text: "Miradas nuevas para cada proyecto.", tone: "orange" },
+    { title: "Proactiva", text: "Proponemos antes de que lo pidas.", tone: "light" },
+    { title: "Animada", text: "El movimiento es nuestra forma de hablar.", tone: "moonstone" },
+  ] as { title: string; text: string; tone: "orange" | "light" | "moonstone" }[],
 };
 
-/** PLACEHOLDER: proyectos reales del portfolio. */
-export const work = [
-  { title: "Proyecto 01", category: "Animación 3D" },
-  { title: "Proyecto 02", category: "Motion design" },
-  { title: "Proyecto 03", category: "Visual multimedia" },
-  { title: "Proyecto 04", category: "Producto 3D" },
-];
+export const philosophy = {
+  label: "Filosofía",
+  title: ["Lo Que Se Mueve,", "Se Recuerda."],
+  process: {
+    label: "Proceso",
+    steps: ["Idea", "Diseño", "Animación", "Código"],
+  },
+  disciplines: {
+    label: "Disciplinas",
+    items: ["3D", "Motion", "Multimedia", "Software"],
+  },
+  paragraphs: [
+    "Nuestra esencia líquida refleja la capacidad de adaptarnos y evolucionar según las necesidades de cada cliente.",
+    "Cada creación es un proceso de transformación que añade profundidad, complejidad y calidez.",
+    "Por eso no entregamos sólo productos: ofrecemos experiencias que se transforman, evolucionan y dejan una impresión duradera.",
+  ],
+  cta: "Empezar un proyecto",
+};
 
-/** Titulares aprobados (pág. 07), usados en la cinta animada. */
-export const headlines = [
-  "Animamos Ideas, Impulsamos Historias.",
-  "El Futuro Se Mueve. Nosotros Lo Animamos.",
-  "Movimiento Que Transforma.",
-  "Damos Vida Al Movimiento.",
-  "El 3D Es Nuestro Idioma, El Movimiento Nuestra Firma.",
-  "El Futuro Es Animado, Y Nosotros Lo Diseñamos.",
-];
-
-export const cta = {
+export const contact = {
   title: "Si Se Puede Imaginar, Se Puede Animar.",
-  text: "Contanos tu idea y la llevamos al movimiento.",
-  button: "Escribinos",
+  text: "Y si se puede animar, se puede programar. Contanos tu idea.",
+  giant: "movimiento",
 };

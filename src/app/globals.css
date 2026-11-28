@@ -1,22 +1,22 @@
 @import "tailwindcss";
 
-/* Tokens de marca: ver docs/brand.md */
+/*
+ * Paleta web (decisión del cliente, 2026-11-28): Orange, Jet y Moonstone.
+ * Reemplaza al coral/gradiente del manual en la web. Ver docs/brand.md.
+ */
 @theme {
-  --color-disor-black: #000000;
-  --color-disor-white: #ffffff;
-  --color-disor-coral: #e40046;
-  --color-disor-grad-1: #f07b58;
-  --color-disor-grad-2: #fe023f;
-  --color-disor-grad-3: #fe7f2a;
-  --color-disor-gray-900: #1a1a1a;
-  --color-disor-gray-800: #333333;
-  --color-disor-gray-700: #4d4d4d;
-  --color-disor-gray-600: #666666;
-  --color-disor-gray-500: #808080;
-  --color-disor-gray-400: #999999;
-  --color-disor-gray-300: #b3b3b3;
-  --color-disor-gray-200: #cccccc;
-  --color-disor-gray-100: #e6e6e6;
+  --color-orange: #f06021;
+  --color-orange-soft: #f4834f;
+  --color-orange-deep: #b8410f;
+  --color-jet: #202123;
+  --color-jet-deep: #141416;
+  --color-jet-light: #2c2d30;
+  --color-moonstone: #6b9caa;
+  --color-moonstone-light: #a9c7cf;
+  --color-moonstone-deep: #45707c;
+  --color-ink: #f5f3f0;
+  --color-mute: #9a9b9f;
+  --color-line: #3a3b3f;
 
   /* Helvetica Now Display es comercial: cuando haya licencia, cargar los .woff2 con @font-face. */
   --font-sans: "Helvetica Now Display", "Helvetica Neue", Helvetica, Arial, sans-serif;
@@ -25,79 +25,84 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    background: var(--color-disor-black);
-    color: var(--color-disor-white);
+    background: var(--color-jet);
+    color: var(--color-ink);
   }
   body {
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
   }
+  /* Grano sutil de los fondos oscuros del manual, fijo sobre toda la página (sin bandas entre secciones). */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
   ::selection {
-    background: var(--color-disor-coral);
-    color: var(--color-disor-white);
+    background: var(--color-orange);
+    color: var(--color-ink);
   }
   :focus-visible {
-    outline: 2px solid var(--color-disor-coral);
+    outline: 2px solid var(--color-moonstone);
     outline-offset: 3px;
   }
-}
-
-@utility bg-disor-gradient {
-  background-image: linear-gradient(
-    135deg,
-    var(--color-disor-grad-1) 0%,
-    var(--color-disor-grad-2) 50%,
-    var(--color-disor-grad-3) 100%
-  );
 }
 
 /* Jerarquía tipográfica del manual (pág. 22), escalada para pantallas chicas. */
 @utility type-ultra {
   font-weight: 800;
-  font-size: clamp(2.75rem, 7.5vw, 5.625rem); /* 90px */
+  font-size: clamp(2.5rem, 6.5vw, 5.625rem);
   line-height: 1;
   letter-spacing: -0.04em;
 }
 @utility type-headline {
   font-weight: 800;
-  font-size: clamp(2rem, 4.5vw, 3.25rem); /* 52px */
-  line-height: 1;
+  font-size: clamp(1.875rem, 4.2vw, 3.25rem);
+  line-height: 1.02;
   letter-spacing: -0.04em;
 }
 @utility type-secondary {
   font-weight: 800;
-  font-size: clamp(1.5rem, 2.6vw, 2rem); /* 32px */
+  font-size: clamp(1.375rem, 2.6vw, 2rem);
   line-height: 1.1;
   letter-spacing: -0.02em;
 }
-@utility type-body {
-  font-size: 1rem;
-  line-height: 1.3;
+@utility type-giant {
+  font-weight: 800;
+  font-size: 27vw;
+  line-height: 0.8;
+  letter-spacing: -0.06em;
 }
 
-/* Grano sutil de los fondos negros del manual. */
-@utility grain {
-  position: relative;
-  isolation: isolate;
-  &::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    opacity: 0.08;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
+/* Resplandor naranja (reemplaza a las fotos de la referencia hasta tener renders propios). */
+@utility glow {
+  background: radial-gradient(closest-side, #f06021 0%, #b8410fcc 35%, #f0602133 65%, transparent 100%);
+  filter: blur(40px);
 }
 
-@keyframes marquee {
-  to { transform: translateX(-50%); }
+/* Esfera 3D "líquida". */
+@utility sphere {
+  border-radius: 9999px;
+  background:
+    radial-gradient(circle at 32% 28%, #ffd2b8 0%, #f4834f 14%, #f06021 34%, #b8410f 68%, #3a1406 100%);
+  box-shadow:
+    inset -18px -24px 60px #00000080,
+    0 40px 120px -20px #f0602199;
 }
-@utility animate-marquee {
-  animation: marquee 40s linear infinite;
+
+@keyframes float {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -14px, 0); }
+}
+@utility animate-float {
+  animation: float 7s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .animate-marquee { animation: none; }
+  .animate-float { animation: none; }
 }

@@ -37,7 +37,20 @@ impronta líquida genera una sensación de 'wow' y un gran interés en quien lo 
 - **No hacer**: cambiar el orden de las letras, aplicar gradientes al logo, estirarlo, usar colores
   fuera del sistema, sombras, espejarlo.
 
-## Colores
+## Paleta web (decisión del cliente, 2026-11-28)
+Para la web se usan **Orange, Jet y Moonstone** en lugar del coral y el gradiente del manual.
+Tokens en `src/app/globals.css`.
+
+| Token | Valor | Uso |
+|---|---|---|
+| `orange` | `#F06021` | Acento principal: botones, resplandores, esferas 3D, resaltados |
+| `jet` | `#202123` | Fondo base |
+| `moonstone` | `#6B9CAA` | Acento secundario: etiquetas ("Nuevo"), tarjetas, foco, palabras destacadas |
+| `ink` | `#F5F3F0` | Texto principal sobre jet |
+
+La tabla de abajo es la paleta original del manual (piezas impresas, logo, redes).
+
+## Colores (manual)
 Base neutra (negro, blanco, grises con opacidad). El acento cálido se usa **con moderación**.
 
 | Token | Valor | Uso |
