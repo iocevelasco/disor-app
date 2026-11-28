@@ -15,3 +15,7 @@
   ahí sólo se referencian como `${VARIABLE}`.
 - **Flujo git**: iterar en cloud en una rama → PR (draft) → merge. En local, `git pull` y correr
   los agentes que necesitan credenciales de tu máquina.
+
+## Marca
+Antes de diseñar o escribir copy para la web, leé `docs/brand.md` (colores, tipografía, logo, tono y
+titulares del manual de identidad de Disor). No inventes colores ni tipografías fuera de ese sistema.
