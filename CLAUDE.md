@@ -26,3 +26,10 @@ titulares del manual de identidad de Disor). No inventes colores ni tipografías
 - Todo el copy está en `src/content/site.ts`; lo marcado como `PLACEHOLDER` falta confirmarlo.
 - Tokens de marca en `src/app/globals.css` (`@theme`), que reflejan `docs/brand.md`.
 - `src/components/Logo.tsx` es un placeholder hasta tener los SVG oficiales en `public/brand/`.
+
+## Deploy (Vercel)
+- Vercel está conectado al repo por su integración con GitHub (sin `vercel.json`: detecta Next.js solo).
+- Push a `main` → deploy a producción. Cada PR → *preview deployment* con su propia URL.
+- Variables de entorno del sitio (si las hubiera) se cargan en Vercel → Project → Settings →
+  Environment Variables, nunca en el repo. Los nombres van en `.env.example`.
+- Antes de mergear, `npm run build` tiene que pasar: es el mismo comando que corre Vercel.
