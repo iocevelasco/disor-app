@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+/*
+ * Paleta web (decisión del cliente, 2026-11-28): Orange, Jet y Moonstone.
+ * Reemplaza al coral/gradiente del manual en la web. Ver docs/brand.md.
+ */
+@theme {
+  --color-orange: #f06021;
+  --color-orange-soft: #f4834f;
+  --color-orange-deep: #b8410f;
+  --color-jet: #202123;
+  --color-jet-deep: #141416;
+  --color-jet-light: #2c2d30;
+  --color-moonstone: #6b9caa;
+  --color-moonstone-light: #a9c7cf;
+  --color-moonstone-deep: #45707c;
+  --color-ink: #f5f3f0;
+  --color-mute: #9a9b9f;
+  --color-line: #3a3b3f;
+
+  /* Helvetica Now Display es comercial: cuando haya licencia, cargar los .woff2 con @font-face. */
+  --font-sans: "Helvetica Now Display", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background: var(--color-jet);
+    color: var(--color-ink);
+  }
+  body {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  /* Grano sutil de los fondos oscuros del manual, fijo sobre toda la página (sin bandas entre secciones). */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  ::selection {
+    background: var(--color-orange);
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-moonstone);
+    outline-offset: 3px;
+  }
+}
+
+/* Jerarquía tipográfica del manual (pág. 22), escalada para pantallas chicas. */
+@utility type-ultra {
+  font-weight: 800;
+  font-size: clamp(2.5rem, 6.5vw, 5.625rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+@utility type-headline {
+  font-weight: 800;
+  font-size: clamp(1.875rem, 4.2vw, 3.25rem);
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+}
+@utility type-secondary {
+  font-weight: 800;
+  font-size: clamp(1.375rem, 2.6vw, 2rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+@utility type-giant {
+  font-weight: 800;
+  font-size: 27vw;
+  line-height: 0.8;
+  letter-spacing: -0.06em;
+}
+
+/* Resplandor naranja (reemplaza a las fotos de la referencia hasta tener renders propios). */
+@utility glow {
+  background: radial-gradient(closest-side, #f06021 0%, #b8410fcc 35%, #f0602133 65%, transparent 100%);
+  filter: blur(40px);
+}
+
+/* Esfera 3D "líquida". */
+@utility sphere {
+  border-radius: 9999px;
+  background:
+    radial-gradient(circle at 32% 28%, #ffd2b8 0%, #f4834f 14%, #f06021 34%, #b8410f 68%, #3a1406 100%);
+  box-shadow:
+    inset -18px -24px 60px #00000080,
+    0 40px 120px -20px #f0602199;
+}
+
+@keyframes float {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -14px, 0); }
+}
+@utility animate-float {
+  animation: float 7s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .animate-float { animation: none; }
+}

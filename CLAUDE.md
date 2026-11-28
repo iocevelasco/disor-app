@@ -15,3 +15,14 @@
   ahí sólo se referencian como `${VARIABLE}`.
 - **Flujo git**: iterar en cloud en una rama → PR (draft) → merge. En local, `git pull` y correr
   los agentes que necesitan credenciales de tu máquina.
+
+## Marca
+Antes de diseñar o escribir copy para la web, leé `docs/brand.md` (colores, tipografía, logo, tono y
+titulares del manual de identidad de Disor). No inventes colores ni tipografías fuera de ese sistema. La web usa la paleta Orange / Jet / Moonstone (sección "Paleta web" de `docs/brand.md`).
+
+## Desarrollo
+- Stack: Next.js 16 (App Router) + React 19 + Tailwind CSS 4 + TypeScript 5.
+- `npm ci` · `npm run dev` · `npm run build` (debe pasar antes de cada PR: un error de tipos rompe el deploy).
+- Todo el copy está en `src/content/site.ts`; lo marcado como `PLACEHOLDER` falta confirmarlo.
+- Tokens de marca en `src/app/globals.css` (`@theme`), que reflejan `docs/brand.md`.
+- `src/components/Logo.tsx` es un placeholder hasta tener los SVG oficiales en `public/brand/`.
