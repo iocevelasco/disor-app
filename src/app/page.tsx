@@ -3,7 +3,7 @@ import { CardCarousel } from "@/components/CardCarousel";
 import { Logo } from "@/components/Logo";
 import { ParticleWord } from "@/components/ParticleWord";
 import { ServicesAccordion } from "@/components/ServicesAccordion";
-import { contact, hero, nav, philosophy, services, site, studio } from "@/content/site";
+import { contact, hero, nav, philosophy, portfolio, services, site, studio } from "@/content/site";
 
 const container = "mx-auto w-full max-w-7xl px-4 sm:px-8";
 
@@ -102,6 +102,59 @@ export default function Home() {
               <p className="max-w-xs text-sm leading-[1.35] text-mute">{services.text}</p>
             </div>
             <ServicesAccordion items={services.items} cta="Empezar un proyecto" />
+          </div>
+        </section>
+
+        {/* PORTFOLIO */}
+        <section id="portfolio" className="scroll-mt-16 py-24 sm:py-32">
+          <div className={container}>
+            <div className="mb-14 flex flex-wrap items-end justify-between gap-6">
+              <h2 className="type-headline">{portfolio.title}</h2>
+              <p className="max-w-xs text-sm leading-[1.35] text-mute">{portfolio.text}</p>
+            </div>
+
+            {portfolio.projects.length > 0 ? (
+              <ul className="grid gap-4 sm:grid-cols-2">
+                {portfolio.projects.map((p) => (
+                  <li key={p.title}>
+                    <a
+                      href={p.href ?? "#contacto"}
+                      className="group relative block aspect-[4/3] overflow-hidden rounded-2xl bg-jet-deep"
+                    >
+                      {p.image && (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img
+                          src={p.image}
+                          alt=""
+                          className="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-105"
+                        />
+                      )}
+                      <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 bg-gradient-to-t from-jet-deep/90 to-transparent p-6">
+                        <h3 className="type-secondary">{p.title}</h3>
+                        <p className="text-sm text-ink/75">
+                          {p.category}
+                          {p.year && ` · ${p.year}`}
+                        </p>
+                      </div>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <div className="relative overflow-hidden rounded-3xl border border-dashed border-line px-6 py-20 text-center sm:py-28">
+                <div aria-hidden="true" className="glow pointer-events-none absolute left-1/2 top-full size-[36rem] -translate-x-1/2 -translate-y-1/2 opacity-40" />
+                <div aria-hidden="true" className="relative mx-auto mb-8 flex w-fit gap-3">
+                  {[0, 1, 2].map((i) => (
+                    <span key={i} className="size-3 rounded-full bg-line" />
+                  ))}
+                </div>
+                <p className="type-secondary relative mx-auto max-w-xl">{portfolio.empty.title}</p>
+                <p className="relative mx-auto mt-4 max-w-md text-sm leading-[1.4] text-mute">{portfolio.empty.text}</p>
+                <div className="relative mt-8 flex justify-center">
+                  <PillLink href="#contacto">{portfolio.empty.cta}</PillLink>
+                </div>
+              </div>
+            )}
           </div>
         </section>
 
@@ -222,7 +275,7 @@ export default function Home() {
 
       <footer className="border-t border-line py-8">
         <div className={`${container} flex flex-wrap items-center justify-between gap-4 text-sm text-mute`}>
-          <Logo className="text-ink" />
+          <Logo className="h-5" />
           <p>Damos Vida Al Movimiento.</p>
           <p>© {new Date().getFullYear()} Disor</p>
         </div>
