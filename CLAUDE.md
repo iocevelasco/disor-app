@@ -25,7 +25,9 @@ titulares del manual de identidad de Disor). No inventes colores ni tipografías
 - `npm ci` · `npm run dev` · `npm run build` (debe pasar antes de cada PR: un error de tipos rompe el deploy).
 - Todo el copy está en `src/content/site.ts`; lo marcado como `PLACEHOLDER` falta confirmarlo.
 - Tokens de marca en `src/app/globals.css` (`@theme`), que reflejan `docs/brand.md`.
-- `src/components/Logo.tsx` es un placeholder hasta tener los SVG oficiales en `public/brand/`.
+- Logotipo y símbolo en `public/brand/` (y favicon en `src/app/icon.svg`), generados con
+  `node scripts/build-logos.mjs`: para cambiar colores o geometría, editá el script y volvé a correrlo.
+  Son una reconstrucción del manual; si llegan los SVG originales del diseñador, reemplazan a estos.
 
 ## Deploy (Vercel)
 - Vercel está conectado al repo por su integración con GitHub (sin `vercel.json`: detecta Next.js solo).

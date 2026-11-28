@@ -100,7 +100,17 @@ en fondo negro; negro sobre texto gris oscuro en fondo blanco).
 - ⚠️ Contradicción en el manual: el texto dice "los titulares se escriben siempre en minúsculas", pero
   todos los ejemplos usan Mayúscula Inicial En Cada Palabra. Hay que confirmar cuál aplica.
 
+## Archivos de logo (public/brand/)
+Reconstruidos a partir de la construcción del manual con `scripts/build-logos.mjs`.
+| Archivo | Uso |
+|---|---|
+| `logo-white.svg` / `symbol-white.svg` | Blanco con puntos rojos, sobre negro |
+| `logo-black.svg` / `symbol-black.svg` | Negro con puntos rojos, sobre blanco |
+| `logo-mono-white.svg` / `symbol-mono-white.svg` | Todo blanco, sobre coral o gradiente |
+| `logo-web.svg` / `symbol-web.svg` | Tinta `#F5F3F0` con puntos naranjas, sobre jet (la web) |
+| `src/app/icon.svg` | Favicon |
+
 ## Assets que faltan en el repo
-- Logo y símbolo en SVG (todas las versiones de color), favicon.
+- SVG originales del diseñador (los actuales son una reconstrucción).
 - Archivos de webfont con licencia (o la decisión de usar el fallback).
 - Fotos y renders de portfolio.

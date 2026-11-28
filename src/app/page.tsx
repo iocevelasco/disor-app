@@ -222,7 +222,7 @@ export default function Home() {
 
       <footer className="border-t border-line py-8">
         <div className={`${container} flex flex-wrap items-center justify-between gap-4 text-sm text-mute`}>
-          <Logo className="text-ink" />
+          <Logo className="h-5" />
           <p>Damos Vida Al Movimiento.</p>
           <p>© {new Date().getFullYear()} Disor</p>
         </div>
