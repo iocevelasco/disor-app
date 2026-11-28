@@ -1,0 +1,20 @@
+# Dependencies / build
+node_modules/
+.next/
+out/
+dist/
+build/
+
+# Secrets: never commit
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# Claude Code: personal settings (may include local permissions/paths)
+.claude/settings.local.json
+
+# OS / editor
+.DS_Store
+*.log

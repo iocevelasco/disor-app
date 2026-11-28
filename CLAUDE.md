@@ -1,0 +1,17 @@
+# disor-app
+
+## Entornos (local vs cloud)
+
+- **Qué corre dónde**
+  - *Cloud (Claude Code en claude.ai/code)*: edición de código, build, tests y agentes que sólo
+    necesitan API keys por HTTPS (inyectadas por el proxy como Network secrets).
+  - *Local (tu máquina)*: agentes que usan claves de api.anthropic.com, contraseñas de base de
+    datos, llaves SSH u OAuth interactivo. Se corren desde Claude Desktop o con
+    `claude remote-control` en la carpeta del proyecto.
+- **Variables**: la lista de nombres y para qué sirve cada una está en `.env.example`
+  (sin valores).
+- **Secretos**: en local van en `.env.local` (ignorado por git); en la nube van en
+  *Network secrets* del entorno. Nunca en el repo, en `.mcp.json` ni en `.claude/agents/*.md`:
+  ahí sólo se referencian como `${VARIABLE}`.
+- **Flujo git**: iterar en cloud en una rama → PR (draft) → merge. En local, `git pull` y correr
+  los agentes que necesitan credenciales de tu máquina.
