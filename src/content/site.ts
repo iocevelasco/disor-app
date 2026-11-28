@@ -15,6 +15,7 @@ export const site = {
 
 export const nav = [
   { label: "Servicios", href: "#servicios" },
+  { label: "Portfolio", href: "#portfolio" },
   { label: "Estudio", href: "#estudio" },
   { label: "Filosofía", href: "#filosofia" },
   { label: "Contacto", href: "#contacto" },
@@ -74,6 +75,26 @@ export const services = {
       ],
     },
   ],
+};
+
+export type Project = {
+  title: string;
+  category: string; // ej. "Animación 3D", "Desarrollo de software"
+  year?: string;
+  image?: string; // ruta en public/, ej. "/portfolio/proyecto.jpg"
+  href?: string;
+};
+
+export const portfolio = {
+  title: "Portfolio",
+  text: "Una selección de proyectos de 3D, motion y software.",
+  // Vacío por ahora: al agregar proyectos acá, la sección los muestra en una grilla.
+  projects: [] as Project[],
+  empty: {
+    title: "Estamos Preparando Nuestro Portfolio.",
+    text: "Muy pronto vas a ver acá nuestros proyectos. Mientras tanto, contanos el tuyo.",
+    cta: "Empezar un proyecto",
+  },
 };
 
 export const studio = {
